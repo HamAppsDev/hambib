@@ -23,7 +23,7 @@ Each lookup tries these in order and stops as soon as it has a complete citation
    - [Wikipedia's Citoid](https://www.mediawiki.org/wiki/Citoid) for URLs, DOIs and ISBNs
    - [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) for journal articles (DOIs)
    - [Open Library](https://openlibrary.org/developers/api) for books (ISBNs)
-3. **Optional AI** to fill gaps — only if you add your own Anthropic API key in Settings.
+3. **Optional AI** to fill gaps — only if you add a key in Settings (Google Gemini's free tier works).
 4. **Manual entry** — always available.
 
 ## The "Grab citation" bookmark
@@ -43,7 +43,17 @@ It only reads the page you're on, only when clicked, and sends nothing anywhere.
 
 ## Optional AI key
 
-In **Settings → AI autofill**, paste an [Anthropic API key](https://console.anthropic.com/). It's stored only in your browser and sent only to Anthropic when a lookup needs help. Usage is billed to your own account. Never commit a key to this repo or share a hosted copy with your key in it.
+AI is **not required** — the bookmark and free databases handle most sources, and manual entry always works. AI only fills gaps when a lookup comes back incomplete.
+
+In **Settings → AI autofill**, pick a provider and paste a key:
+
+| Provider | Cost | Get a key |
+|---|---|---|
+| Google Gemini (default) | Free tier, no credit card | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) |
+| OpenRouter | Free models (names ending in `:free`), no credit card | [openrouter.ai/keys](https://openrouter.ai/keys) |
+| Anthropic Claude | Paid | [console.anthropic.com](https://console.anthropic.com/) |
+
+Keys are stored only in your browser and sent only to the provider you pick. Free tiers have daily limits, and providers may use free-tier requests to improve their models — a lookup only sends the link and citation fields. Never commit a key to this repo or share a hosted copy with your key in it.
 
 When the page runs as an artifact inside Claude, it uses Claude automatically (and, in the Claude desktop app, an optional local [Fetch MCP server](https://github.com/modelcontextprotocol/servers/tree/main/src/fetch) named `fetch` to read pages directly).
 

@@ -319,10 +319,13 @@ li.on .pi{font-weight:600;color:var(--blue)}
   </section>
   <section class="sts">
    <h3>AI autofill (optional)</h3>
-   <p class="small" id="aiin">Free databases and the bookmark need no AI. Add your own Anthropic API key to let AI fill gaps they leave.</p>
-   <label class="mgn" for="aikey">Anthropic API key</label><input class="mgi" id="aikey" type="password" autocomplete="off" placeholder="sk-ant-…">
+   <p class="small" id="aiin">Free databases and the bookmark need no AI. Add a key to let AI fill the gaps they leave. Google Gemini has a free tier and needs no credit card.</p>
+   <label class="mgn" for="aiprov">AI provider</label>
+   <select class="mgi" id="aiprov"><option value="gemini">Google Gemini (free tier)</option><option value="openrouter">OpenRouter (free models)</option><option value="anthropic">Anthropic Claude (paid)</option></select>
+   <p class="small" id="aihelp"></p>
+   <label class="mgn" for="aikey" id="aikeyl">API key</label><input class="mgi" id="aikey" type="password" autocomplete="off">
    <label class="mgn" for="aimodel">Model</label><input class="mgi" id="aimodel">
-   <p class="small">Your key is stored only in this browser and sent only to Anthropic, only when a lookup needs it. Usage is billed to your own account.</p>
+   <p class="small">Your key is stored only in this browser and sent only to the provider you picked, only when a lookup needs it. Free tiers have daily limits, and providers may use free-tier requests to improve their models; a lookup only sends the link and citation fields.</p>
    <div class="acts"><button class="btn blue" id="aisave" type="button">Save</button><button class="btn ghost" id="aiclear" type="button">Remove key</button></div>
   </section>
   <div class="acts stx"><button class="btn ghost" id="stx" type="button">Close</button></div>
@@ -658,11 +661,25 @@ async function freeLookup(q,url,doi,deadline){const left=()=>deadline-Date.now()
 
 // ---------- optional AI: Claude inside Claude, or the user's own key elsewhere ----------
 const lsGet=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
-const aiKey=()=>lsGet('citeAiKey',''),aiModel=()=>lsGet('citeAiModel','claude-haiku-5-5');
-async function byoSample(prompt,opt){const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:opt&&opt.signal,
-  headers:{'content-type':'application/json','x-api-key':aiKey(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-  body:JSON.stringify({model:aiModel(),max_tokens:700,messages:[{role:'user',content:prompt}]})});
- if(!r.ok)throw{code:r.status===401?'bad_key':r.status===429?'rate_limited':'ai_error'};const j=await r.json();return{text:(j.content||[]).map(c=>c.text||'').join('')}}
+const PROV={
+ gemini:{model:'gemini-flash-latest',ph:'AIza…',help:'Free key, no credit card: aistudio.google.com/apikey',url:'https://aistudio.google.com/apikey'},
+ openrouter:{model:'meta-llama/llama-3.3-70b-instruct:free',ph:'sk-or-…',help:'Free account, no credit card: openrouter.ai/keys. Model names ending in :free cost nothing.',url:'https://openrouter.ai/keys'},
+ anthropic:{model:'claude-haiku-5-5',ph:'sk-ant-…',help:'Paid, billed to your account: console.anthropic.com',url:'https://console.anthropic.com/'}};
+(()=>{try{const old=localStorage.getItem('citeAiKey');if(old&&!localStorage.getItem('citeAiKey_anthropic')){localStorage.setItem('citeAiKey_anthropic',old);localStorage.setItem('citeAiProvider','anthropic');const m=localStorage.getItem('citeAiModel');if(m)localStorage.setItem('citeAiModel_anthropic',m)}localStorage.removeItem('citeAiKey');localStorage.removeItem('citeAiModel')}catch(e){}})();
+const aiProv=()=>{const p=lsGet('citeAiProvider','gemini');return PROV[p]?p:'gemini'};
+const aiKey=(p=aiProv())=>lsGet('citeAiKey_'+p,''),aiModel=(p=aiProv())=>lsGet('citeAiModel_'+p,PROV[p].model);
+async function byoSample(prompt,opt){const p=aiProv(),key=aiKey(p),model=aiModel(p),signal=opt&&opt.signal;let r,text='';
+ if(p==='gemini'){r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',signal,
+   headers:{'content-type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{responseMimeType:'application/json',maxOutputTokens:800}})});
+  if(r.ok){const j=await r.json();text=(((j.candidates||[])[0]||{}).content||{parts:[]}).parts.map(x=>x.text||'').join('')}}
+ else if(p==='openrouter'){r=await fetch('https://openrouter.ai/api/v1/chat/completions',{method:'POST',signal,
+   headers:{'content-type':'application/json','authorization':'Bearer '+key,'X-Title':'Citation Card'},body:JSON.stringify({model,max_tokens:800,messages:[{role:'user',content:prompt}]})});
+  if(r.ok){const j=await r.json();text=((((j.choices||[])[0]||{}).message)||{}).content||''}}
+ else{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal,
+   headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model,max_tokens:700,messages:[{role:'user',content:prompt}]})});
+  if(r.ok){const j=await r.json();text=(j.content||[]).map(c=>c.text||'').join('')}}
+ if(!r.ok)throw{code:r.status===401||r.status===403||r.status===400&&p==='gemini'?'bad_key':r.status===429?'rate_limited':'ai_error'};
+ return{text}}
 const ai=()=>samp||(aiKey()?byoSample:null);
 
 async function autofill(q,keep){q=(q||'').trim();
@@ -797,15 +814,18 @@ const BM='javascript:'+encodeURIComponent("(() => { const d = document; const wa
 $('bmlink').setAttribute('href',BM);
 $('bmlink').addEventListener('click',e=>{e.preventDefault();flash($('bmlink'),'Drag me to your bookmarks bar')});
 $('bmcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(BM);flash($('bmcopy'),'Copied')}catch(e){flash($('bmcopy'),'Copy blocked')}});
-function openSettings(){$('aikey').value=aiKey();$('aimodel').value=aiModel();
+function showProv(p){const P=PROV[p];$('aiprov').value=p;$('aikey').value=aiKey(p);$('aikey').placeholder=P.ph;$('aimodel').value=aiModel(p);
+ $('aihelp').innerHTML='';const s=P.help.split(/(\S+\.(?:com|ai)\/\S*?)(?=[.\s]|$)/);s.forEach((t,i)=>{if(i%2){const a=document.createElement('a');a.href=P.url;a.target='_blank';a.rel='noopener';a.textContent=t;$('aihelp').appendChild(a)}else $('aihelp').appendChild(document.createTextNode(t))})}
+function openSettings(){showProv(aiProv());
  if(samp)$('aiin').textContent='Inside Claude, autofill already uses Claude — no key needed. A key here is only used by the open-source version.';
  lastFocus=document.activeElement;$('stg').classList.remove('hide');document.body.style.overflow='hidden';setTimeout(()=>$('stx').focus(),30)}
 function closeSettings(){$('stg').classList.add('hide');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 $('setb').addEventListener('click',openSettings);$('stx').addEventListener('click',closeSettings);
 $('stg').addEventListener('mousedown',e=>{if(e.target===$('stg'))closeSettings()});
 $('stg').addEventListener('keydown',e=>{if(e.key==='Escape')closeSettings()});
-$('aisave').addEventListener('click',()=>{try{localStorage.setItem('citeAiKey',$('aikey').value.trim());localStorage.setItem('citeAiModel',$('aimodel').value.trim()||'claude-haiku-5-5');flash($('aisave'),'Saved')}catch(e){flash($('aisave'),'Couldn’t save')}});
-$('aiclear').addEventListener('click',()=>{try{localStorage.removeItem('citeAiKey')}catch(e){}$('aikey').value='';flash($('aiclear'),'Removed')});
+$('aiprov').addEventListener('change',()=>showProv($('aiprov').value));
+$('aisave').addEventListener('click',()=>{const p=$('aiprov').value;try{localStorage.setItem('citeAiProvider',p);localStorage.setItem('citeAiKey_'+p,$('aikey').value.trim());localStorage.setItem('citeAiModel_'+p,$('aimodel').value.trim()||PROV[p].model);flash($('aisave'),'Saved')}catch(e){flash($('aisave'),'Couldn’t save')}});
+$('aiclear').addEventListener('click',()=>{const p=$('aiprov').value;try{localStorage.removeItem('citeAiKey_'+p)}catch(e){}$('aikey').value='';flash($('aiclear'),'Removed')});
 applyFont();onType();render();
 }
 </script>
