@@ -11,6 +11,8 @@ It's a single HTML file. No account, no server, no AI required.
 - **One-click copy** after each entry: in-text citation, footnote (single-spaced), or bibliography entry. Italics and formatting survive pasting into Word or Google Docs.
 - **Projects**: keep a separate bibliography per paper, rename them, merge them (duplicates are dropped automatically), and hide the sidebar.
 - **Duplicate check** before saving.
+- **Export**: copy the bibliography (formatted or plain text), or download it as a Word document (.docx, double-spaced with hanging indents), plain text (.txt), or a project file (.json) that anyone can import.
+- **Share with a group** (when run inside Claude): turn a project into a shared one with a 6-character join code. Everyone who joins works on the same reference list, and changes appear for everyone right away. Outside Claude, share a project by exporting its .json file.
 - **Fonts**: Aptos, Arial, Calibri, Cambria, Georgia, Helvetica, Lucida Sans Unicode, Times New Roman; sizes 8–18 pt.
 - Everything is stored in your own browser (`localStorage`). Nothing is uploaded.
 

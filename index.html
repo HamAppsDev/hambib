@@ -182,6 +182,12 @@ li.on .pi{font-weight:600;color:var(--blue)}
 .small{font-size:13px!important;color:var(--mute)}
 .bmw{text-align:center}.bm{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:#1e9e4a;color:#fff;font-weight:600;text-decoration:none;cursor:grab}
 .stx{justify-content:center;margin-top:8px}
+.shb{display:inline-flex;align-items:center;gap:8px}
+.exb{display:inline-flex;align-items:center;gap:6px}
+.exm{left:auto;right:0;min-width:280px}.exm .ddi{font-size:15px}.exm .ddh{font-size:13px;color:var(--mute);margin:10px 12px 2px}.exn{margin:8px 12px 4px}
+.code{font:700 40px/1.1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.18em;text-align:center;margin:6px 0 14px;color:var(--blue)}
+.jin{text-transform:uppercase;letter-spacing:.12em;font-weight:600;margin:0;flex:1 1 160px}
+.shi{flex:none;color:var(--blue);display:inline-grid;margin-right:6px;vertical-align:-3px}
 @keyframes pop{from{transform:scale(.96);opacity:0}}
 @keyframes fade{from{opacity:0}}@keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.ov,.cfbox,.note.load i{animation:none}}
@@ -200,12 +206,26 @@ li.on .pi{font-weight:600;color:var(--blue)}
 <aside class="side" id="side" aria-label="Projects">
  <button class="btn newp" id="newp" type="button">+ New project</button>
  <button class="btn ghost newp" id="mergep" type="button">Merge projects</button>
+ <button class="btn ghost newp" id="joinp" type="button">Join a shared project</button>
  <p class="slab">Projects</p>
  <ul class="plist" id="plist"></ul>
 </aside>
 <div class="content">
  <div class="tb box"><div class="tbl"><button class="tgl" id="sbt" type="button" aria-controls="side" aria-expanded="true" aria-label="Hide sidebar" title="Hide sidebar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button><h1 id="pname">My project</h1></div>
-  <div class="acts"><button class="tgl" id="setb" type="button" aria-label="Settings" title="Settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button><button class="btn del" id="delp" type="button" aria-live="polite">Delete project</button><button class="btn blue" id="copyall" type="button">Copy bibliography</button></div></div>
+  <div class="acts"><button class="tgl" id="setb" type="button" aria-label="Settings" title="Settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button><button class="btn del" id="delp" type="button" aria-live="polite">Delete project</button><button class="btn ghost shb" id="shareb" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2c3 .2 5 2.6 5 5.8"/></svg><span>Share</span></button><button class="btn blue" id="copyall" type="button">Copy bibliography</button>
+   <div class="dd"><button class="btn ghost exb" id="expb" type="button" aria-haspopup="true" aria-expanded="false">Export<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="ddm exm hide" id="expm" role="menu" aria-label="Export">
+     <p class="ddh">Copy</p>
+     <button type="button" class="ddi" role="menuitem" data-x="copy">Copy bibliography (formatted)</button>
+     <button type="button" class="ddi" role="menuitem" data-x="copytxt">Copy as plain text</button>
+     <p class="ddh">Download</p>
+     <button type="button" class="ddi" role="menuitem" data-x="docx">Word document (.docx)</button>
+     <button type="button" class="ddi" role="menuitem" data-x="txt">Plain text (.txt)</button>
+     <button type="button" class="ddi" role="menuitem" data-x="json">Project file (.json)</button>
+     <p class="ddh">Import</p>
+     <button type="button" class="ddi" role="menuitem" data-x="import">Import a project file…</button>
+     <p class="small exn" id="expn">Ticked citations only, if any are ticked.</p>
+    </div><input type="file" id="impf" accept=".json,application/json" hidden></div></div></div>
  <div class="box">
   <div class="tabs" role="group" aria-label="Source type to cite"><span class="cia">Cite a:</span>
    <button class="tab" type="button" data-t="webpage" aria-pressed="true">Website</button>
@@ -329,6 +349,31 @@ li.on .pi{font-weight:600;color:var(--blue)}
    <div class="acts"><button class="btn blue" id="aisave" type="button">Save</button><button class="btn ghost" id="aiclear" type="button">Remove key</button></div>
   </section>
   <div class="acts stx"><button class="btn ghost" id="stx" type="button">Close</button></div>
+ </div>
+</div>
+
+<div class="ov hide" id="shm" role="dialog" aria-modal="true" aria-labelledby="sht">
+ <div class="cfbox stbox">
+  <h2 id="sht">Share this project</h2>
+  <div id="shoff">
+   <p>Turn <b id="shpn"></b> into a shared project. Everyone in your group who opens this Citation Card page and enters the join code works on the same reference list: new citations, edits and deletions show up for everyone right away.</p>
+   <div class="acts stx"><button class="btn blue" id="shstart" type="button">Start sharing</button></div>
+  </div>
+  <div id="shon" class="hide">
+   <p>Anyone in your group can join <b id="shpn2"></b> with this code:</p>
+   <p class="code" id="shcode" aria-live="polite"></p>
+   <div class="acts stx"><button class="btn blue" id="shcopy" type="button">Copy invite</button><button class="btn ghost" id="shcode2" type="button">Copy code</button></div>
+   <p class="small" id="shinv"></p>
+  </div>
+  <div id="shna" class="hide"><p>Live sharing works when Citation Card runs inside Claude. In this copy, share a project as a file instead: <b>Export → Project file (.json)</b>, send it, and the other person uses <b>Export → Import a project file</b>.</p></div>
+  <section class="sts" id="shjoin">
+   <h3>Join a shared project</h3>
+   <p class="small">Got a code from someone in your group? Enter it here.</p>
+   <div class="drow"><input class="mgi jin" id="jcode" placeholder="e.g. K7Q2MX" maxlength="8" autocomplete="off" aria-label="Join code"><button class="btn blue" id="jgo" type="button">Join</button></div>
+   <p class="small" id="jmsg" aria-live="polite"></p>
+  </section>
+  <p class="small" id="shacc">Your group needs access to this page: share it from claude.ai with the Share button and give them <b>Contributor</b> or <b>Editor</b> access. Viewers can see a shared project but not change it. A join code is a shortcut, not a password: anyone with access to this page can open any shared project on it.</p>
+  <div class="acts stx"><button class="btn ghost" id="shx" type="button">Close</button></div>
  </div>
 </div>
 
@@ -485,6 +530,7 @@ function render(){
  $('pempty').classList.toggle('hide',!$('pempty').textContent);
  const n=checked.size;
  $('selall').checked=!!list.length&&n===list.length;$('selall').indeterminate=n>0&&n<list.length;
+ $('shareb').querySelector('span').textContent=P().sid?'Shared':'Share';
  $('copyall').textContent=n?`Copy ${n} selected`:mode==='bib'?'Copy bibliography':mode==='foot'?'Copy notes':'Copy citations';
  $('copyall').disabled=!list.length||!rows;
  renderProjects()}
@@ -497,18 +543,18 @@ function applyFont(){const p=document.querySelector('.paper');p.style.setPropert
  $('fontm').innerHTML='<p class="ddh">Fonts</p>'+FONTS.map(([n,st])=>`<button type="button" class="ddi" role="menuitemradio" aria-checked="${n===font}" data-font="${esc(n)}" style="font-family:${esc(st)}">${esc(n)}${n===font?CHECK:''}</button>`).join('');
  $('sizem').innerHTML='<p class="ddh">Size</p>'+SIZES.map(z=>`<button type="button" class="ddi" role="menuitemradio" aria-checked="${z===size}" data-size="${z}">${z}${z===size?CHECK:''}</button>`).join('');
  try{localStorage.setItem('citeFont',font);localStorage.setItem('citeSize',size)}catch(e){}}
-function closeMenus(){['fontm','sizem'].forEach(id=>$(id).classList.add('hide'));['fontb','sizeb'].forEach(id=>$(id).setAttribute('aria-expanded','false'))}
+function closeMenus(){['fontm','sizem','expm'].forEach(id=>$(id).classList.add('hide'));['fontb','sizeb','expb'].forEach(id=>$(id).setAttribute('aria-expanded','false'))}
 function toggleMenu(b,m){const open=$(m).classList.contains('hide');closeMenus();if(open){$(m).classList.remove('hide');$(b).setAttribute('aria-expanded','true');const c=$(m).querySelector('[aria-checked=true]')||$(m).querySelector('.ddi');if(c){c.focus();c.scrollIntoView&&c.scrollIntoView({block:'nearest'})}}}
 
 // ---------- sidebar ----------
 function renderProjects(){if(renId&&document.activeElement&&document.activeElement.id==='pnm')return;
  $('plist').innerHTML=projects.map(p=>{const on=p.id===cur;
   if(p.id===renId)return`<li class="${on?'on':''}"><input class="pin" id="pnm" value="${esc(p.name)}" aria-label="Project name" maxlength="80"></li>`;
-  return`<li class="${on?'on':''}"><button type="button" class="pi" data-p="${esc(p.id)}"${on?' aria-current="true"':''}><span class="pn">${esc(p.name||'Untitled project')}</span><span class="pc">${p.cites.length}</span></button>${on?`<button type="button" class="ren" data-r="${esc(p.id)}" aria-label="Rename project" title="Rename">✎</button>`:''}</li>`}).join('');
+  return`<li class="${on?'on':''}"><button type="button" class="pi" data-p="${esc(p.id)}"${on?' aria-current="true"':''}><span class="pn">${p.sid?SHI:''}${esc(p.name||'Untitled project')}</span><span class="pc">${p.cites.length}</span></button>${on?`<button type="button" class="ren" data-r="${esc(p.id)}" aria-label="Rename project" title="Rename">✎</button>`:''}</li>`}).join('');
  const i=$('pnm');if(i){i.focus();i.select()}}
-function commitRename(){const i=$('pnm');if(!i||!renId)return;const p=projects.find(x=>x.id===renId);if(p)p.name=i.value.trim()||p.name;renId='';save();i.blur();render()}
-function switchTo(id){cur=id;list=P().cites;checked.clear();disarm();save();render()}
-function disarm(){clearTimeout(delArm);delArm=0;$('delp').classList.remove('arm');$('delp').textContent='Delete project'}
+function commitRename(){const i=$('pnm');if(!i||!renId)return;const p=projects.find(x=>x.id===renId);if(p){const n=i.value.trim();if(n&&n!==p.name){p.name=n;if(p.sid)shWrite(()=>dbx.doc('groups/'+p.sid).update({name:n}))}}renId='';save();i.blur();render()}
+function switchTo(id){cur=id;list=P().cites;checked.clear();disarm();save();render();watchShared()}
+function disarm(){clearTimeout(delArm);delArm=0;$('delp').classList.remove('arm');$('delp').textContent=P()&&P().sid?'Leave project':'Delete project'}
 
 // ---------- editor popup ----------
 function renderAuthors(){const p=people({authors:$('authors').value});const rows=p.length?p:[{first:'',last:''}];
@@ -577,6 +623,7 @@ function saveEditor(force){const s=read();if(!s.title){markMissing();$('title').
  const dup=findDup(s,editing);
  if(dup>=0&&force!==true){askDup(dup);return}
  const wasEdit=editing>=0;s.id=wasEdit?list[editing].id:uid();if(wasEdit)list[editing]=s;else list.push(s);
+ if(P().sid){const sid=P().sid,c=cleanCite(s);shWrite(()=>dbx.doc('groups/'+sid+'/cites/'+c.id).set(c))}
  save();editing=-1;$('link').value='';render();
  if(wasEdit){closeEditor();st('');return}
  st('');
@@ -749,7 +796,7 @@ document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>
 $('style').addEventListener('change',()=>{style=$('style').value;save();render();onType()});
 $('items').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(c){c.checked?checked.add(c.dataset.c):checked.delete(c.dataset.c);render();return}
  const cp=e.target.closest('[data-cp]');if(cp){copyOne(+cp.dataset.cp,cp.dataset.k,cp);return}
- const d=e.target.closest('[data-d]');if(d){list.splice(+d.dataset.d,1);save();render();return}
+ const d=e.target.closest('[data-d]');if(d){const gone=list.splice(+d.dataset.d,1)[0];if(P().sid&&gone){const sid=P().sid;shWrite(()=>dbx.doc('groups/'+sid+'/cites/'+gone.id).delete())}save();render();return}
  if(e.target.closest('a'))return;
  const ed=e.target.closest('[data-e]');if(ed)openEditor(+ed.dataset.e)});
 $('items').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('cite'))openEditor(+e.target.dataset.e)});
@@ -787,7 +834,7 @@ $('plist').addEventListener('keydown',e=>{if(e.target.id!=='pnm')return;if(e.key
 $('plist').addEventListener('focusout',e=>{if(e.target.id==='pnm')setTimeout(commitRename,0)});
 $('pname').addEventListener('dblclick',()=>{renId=cur;renderProjects()});
 $('delp').addEventListener('click',()=>{if(!delArm){delArm=setTimeout(disarm,3500);$('delp').classList.add('arm');$('delp').textContent='Yes, delete';return}
- disarm();projects=projects.filter(p=>p.id!==cur);if(!projects.length)projects=[{id:uid(),name:'Untitled project 1',cites:[]}];switchTo(projects[0].id)});
+ const wasShared=!!P().sid;disarm();projects=projects.filter(p=>p.id!==cur);if(wasShared)setTimeout(()=>st('You left the shared project. Others can still use it, and you can rejoin with its code.'),0);if(!projects.length)projects=[{id:uid(),name:'Untitled project 1',cites:[]}];switchTo(projects[0].id)});
 $('fontb').addEventListener('click',e=>{e.stopPropagation();toggleMenu('fontb','fontm')});
 $('sizeb').addEventListener('click',e=>{e.stopPropagation();toggleMenu('sizeb','sizem')});
 $('fontm').addEventListener('click',e=>{const b=e.target.closest('[data-font]');if(!b)return;font=b.dataset.font;applyFont();closeMenus();$('fontb').focus()});
@@ -826,7 +873,117 @@ $('stg').addEventListener('keydown',e=>{if(e.key==='Escape')closeSettings()});
 $('aiprov').addEventListener('change',()=>showProv($('aiprov').value));
 $('aisave').addEventListener('click',()=>{const p=$('aiprov').value;try{localStorage.setItem('citeAiProvider',p);localStorage.setItem('citeAiKey_'+p,$('aikey').value.trim());localStorage.setItem('citeAiModel_'+p,$('aimodel').value.trim()||PROV[p].model);flash($('aisave'),'Saved')}catch(e){flash($('aisave'),'Couldn’t save')}});
 $('aiclear').addEventListener('click',()=>{const p=$('aiprov').value;try{localStorage.removeItem('citeAiKey_'+p)}catch(e){}$('aikey').value='';flash($('aiclear'),'Removed')});
-applyFont();onType();render();
+
+// ---------- export & import ----------
+let dlx=null;(async()=>{try{if(window.claude&&claude.use)dlx=await claude.use('downloads')}catch(e){dlx=null}})();
+const safeName=t=>String(t||'').replace(/[\\/:*?"<>|]+/g,'').trim().slice(0,80);
+const fname=ext=>(safeName(P().name)||'Citations')+' - '+(style==='chicago'?'Bibliography':'References')+'.'+ext;
+async function saveFile(name,data){
+ if(dlx){try{await dlx.save({filename:name,data});st('Saved “'+name+'”.')}catch(e){st(e&&e.code==='declined'?'Download cancelled.':e&&e.code==='rate_limited'?'Another download is waiting for your answer — try again in a moment.':'This view can’t save files. Try opening the page in a browser on your computer.')}return}
+ if(window.claude){st('Downloads aren’t available in this view.');return}
+ const a=document.createElement('a'),url=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:'text/plain'}));a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);st('Downloaded “'+name+'”.')}
+const pickRows=()=>{const all=sortedIdx().map(i=>list[i]);return checked.size?all.filter(s=>checked.has(s.id)):all};
+const heading=()=>style==='chicago'?'Bibliography':'References';
+// Word (.docx): a minimal Office Open XML package, zipped without compression.
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRC[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+ for(const[name,text]of files){const n=enc.encode(name),d=enc.encode(text),c=crc32(d);
+  const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint32(14,c,true);lh.setUint32(18,d.length,true);lh.setUint32(22,d.length,true);lh.setUint16(26,n.length,true);
+  parts.push(new Uint8Array(lh.buffer),n,d);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint32(16,c,true);ch.setUint32(20,d.length,true);ch.setUint32(24,d.length,true);ch.setUint16(28,n.length,true);ch.setUint32(42,off,true);
+  cen.push(new Uint8Array(ch.buffer),n);off+=30+n.length+d.length}
+ const cs=cen.reduce((a,b)=>a+b.length,0),end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cs,true);end.setUint32(16,off,true);
+ return new Blob([...parts,...cen,new Uint8Array(end.buffer)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+const xesc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
+function docx(rows){const fam=fstack().split(',')[0].replace(/"/g,'').trim(),sz=Math.round(size*2);
+ const run=(t,i,b)=>`<w:r><w:rPr><w:rFonts w:ascii="${xesc(fam)}" w:hAnsi="${xesc(fam)}" w:cs="${xesc(fam)}"/>${b?'<w:b/>':''}${i?'<w:i/>':''}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr><w:t xml:space="preserve">${xesc(t)}</w:t></w:r>`;
+ const runs=h=>{let it=false;return h.split(/(<\/?i>)/).map(p=>{if(p==='<i>'){it=true;return''}if(p==='</i>'){it=false;return''}return p?run(plain(p),it):''}).join('')};
+ const para=(inner,ppr)=>`<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="480" w:lineRule="auto"/>${ppr}</w:pPr>${inner}</w:p>`;
+ const body=para(run(heading(),false,style==='apa'),'<w:jc w:val="center"/>')+rows.map(s=>para(runs(entry(s)),'<w:ind w:left="720" w:hanging="720"/>')).join('');
+ return zip([['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+  ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+  ['word/document.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body+'<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/></w:sectPr></w:body></w:document>']])}
+const plainBib=rows=>heading()+'\n\n'+rows.map(s=>plain(entry(s))).join('\n\n')+'\n';
+const cleanCite=s=>{const o={id:String(s.id||uid())};F.forEach(k=>{o[k]=s[k]!=null?String(s[k]).slice(0,4000):''});if(!['webpage','news','journal','report','book'].includes(o.type))o.type='webpage';return o};
+async function doExport(kind){const rows=pickRows();
+ if(kind==='import'){$('impf').value='';$('impf').click();return}
+ if(!rows.length){st('There’s nothing to export yet.');return}
+ if(kind==='copy')return copyRows(checked.size?checked:null,$('copyall'));
+ if(kind==='copytxt'){try{await navigator.clipboard.writeText(plainBib(rows));st('Copied as plain text.')}catch(e){st('Copying was blocked in this view.')}return}
+ if(kind==='docx')return saveFile(fname('docx'),docx(rows));
+ if(kind==='txt')return saveFile(fname('txt'),plainBib(rows));
+ if(kind==='json')return saveFile((safeName(P().name)||'Project')+'.citationcard.json',JSON.stringify({app:'citation-card',version:1,name:P().name,style,cites:rows.map(cleanCite)},null,1))}
+$('expb').addEventListener('click',e=>{e.stopPropagation();toggleMenu('expb','expm')});
+$('expm').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;closeMenus();doExport(b.dataset.x)});
+$('expm').addEventListener('keydown',e=>{const it=[...$('expm').querySelectorAll('.ddi')],i=it.indexOf(document.activeElement);
+ if(e.key==='ArrowDown'){e.preventDefault();it[Math.min(it.length-1,i+1)].focus()}if(e.key==='ArrowUp'){e.preventDefault();it[Math.max(0,i-1)].focus()}if(e.key==='Escape'){closeMenus();$('expb').focus()}});
+$('impf').addEventListener('change',async()=>{const f=$('impf').files[0];if(!f)return;
+ try{if(f.size>5e6)throw 0;const j=JSON.parse(await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsText(f)}));const arr=Array.isArray(j)?j:j&&Array.isArray(j.cites)?j.cites:null;if(!arr)throw 0;
+  const cites=[];arr.slice(0,2000).forEach(c=>{if(c&&typeof c==='object'&&c.title){const o=cleanCite(c);o.id=uid();if(!o.type)o.type='webpage';if(!cites.some(x=>sameSource(x,o)))cites.push(o)}});
+  if(!cites.length)throw 0;const p={id:uid(),name:safeName((j&&j.name)||f.name.replace(/\.json$/i,'').replace(/\.citationcard$/i,''))||'Imported project',cites};
+  projects.unshift(p);switchTo(p.id);st(`Imported ${cites.length} citation${cites.length===1?'':'s'} into “${p.name}”.`)}
+ catch(e){st('That file isn’t a Citation Card project file.')}});
+
+// ---------- live sharing (inside Claude, through the page's shared database) ----------
+const SHI='<span class="shi" title="Shared project" aria-label="Shared"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2c3 .2 5 2.6 5 5.8"/></svg></span>';
+const PAGE_URL='https://claude.ai/artifact/GzYACm9y8W6Kb926ixZ53C';
+let dbx=null,me='',unsubC=null,unsubG=null,shTimer=0,readOnly=false;
+(async()=>{try{if(window.claude&&claude.use){dbx=await claude.use('db');const usr=await claude.use('user');
+  if(usr){try{me=(await usr.id())||''}catch(e){}try{if((await usr.can('data.write'))===false)readOnly=true}catch(e){}}}}catch(e){dbx=null}
+ if(dbx)watchShared()})();
+const genCode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(6));return[...r].map(x=>A[x%A.length]).join('')};
+let shQ=Promise.resolve();
+function shWrite(fn){if(!dbx)return;shQ=shQ.then(fn).catch(e=>{if(e&&e.code==='invalid_argument'){readOnly=true;st('You can view this shared project but not change it — ask the page’s owner for Contributor access.')}else if(e&&e.code==='quota_exceeded')st('The shared storage is full, so that change wasn’t saved.');else st('That change didn’t reach the shared project. Check your connection.')})}
+function watchShared(){if(unsubC){unsubC();unsubC=null}if(unsubG){unsubG();unsubG=null}clearTimeout(shTimer);
+ const p=P();if(!p||!p.sid||!dbx)return;const sid=p.sid;
+ shTimer=setTimeout(()=>st('Can’t reach the shared project right now — showing the last copy saved on this device.'),10000);
+ unsubC=dbx.collection('groups/'+sid+'/cites').onSnapshot(snap=>{const q=projects.find(x=>x.sid===sid);if(!q)return;
+   if(!snap.metadata.fromCache){clearTimeout(shTimer);if(/^Can’t reach the shared/.test($('status').textContent))st('')}
+   q.cites=snap.docs.map(d=>{const o=cleanCite(d.data()||{});o.id=d.id;return o});
+   if(P()===q){list=q.cites;const ids=new Set(list.map(s=>s.id));[...checked].forEach(id=>{if(!ids.has(id))checked.delete(id)})}
+   save();render()},
+  ()=>{clearTimeout(shTimer);st('Lost the connection to the shared project. Reload the page to reconnect.')});
+ unsubG=dbx.doc('groups/'+sid).onSnapshot(s=>{const q=projects.find(x=>x.sid===sid);if(!q||!s.exists)return;const n=safeName((s.data()||{}).name);if(n&&n!==q.name&&renId!==q.id){q.name=n;save();render()}},()=>{})}
+const inviteText=p=>`Join my bibliography “${p.name}” on Citation Card: open ${PAGE_URL}, click “Join a shared project”, and enter the code ${p.code}.`;
+function openShare(focusJoin){const p=P(),live=!!dbx;$('shpn').textContent=p.name;$('shpn2').textContent=p.name;$('jmsg').textContent='';$('jcode').value='';
+ $('shna').classList.toggle('hide',live);$('shjoin').classList.toggle('hide',!live);$('shacc').classList.toggle('hide',!live);
+ $('shoff').classList.toggle('hide',!live||!!p.sid);$('shon').classList.toggle('hide',!live||!p.sid);
+ $('sht').textContent=!live?'Share a project':p.sid?'Shared project':'Share this project';
+ if(p.sid){$('shcode').textContent=p.code||'—';$('shinv').textContent=inviteText(p)}
+ $('shstart').disabled=readOnly;$('shstart').textContent=readOnly?'You need Contributor access to share':'Start sharing';
+ lastFocus=document.activeElement;$('shm').classList.remove('hide');document.body.style.overflow='hidden';
+ setTimeout(()=>{(focusJoin&&live?$('jcode'):live&&!p.sid&&!readOnly?$('shstart'):$('shx')).focus()},30)}
+function closeShare(){$('shm').classList.add('hide');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+async function startSharing(){const p=P();if(!dbx||p.sid)return;const btn=$('shstart');btn.disabled=true;btn.textContent='Starting…';
+ const sid=uid()+uid(),code=genCode();
+ try{await dbx.doc('groups/'+sid).set({name:p.name||'Shared project',code,by:me,at:Date.now()});
+  for(const c of p.cites)await dbx.doc('groups/'+sid+'/cites/'+c.id).set(cleanCite(c));
+  p.sid=sid;p.code=code;save();render();disarm();watchShared();openShare(false)}
+ catch(e){btn.disabled=false;btn.textContent='Start sharing';
+  st(e&&e.code==='invalid_argument'?'You don’t have permission to save shared data on this page. Ask its owner for Contributor access.':'Couldn’t start sharing. Check your connection and try again.');closeShare()}}
+async function joinProject(){const code=$('jcode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+ if(code.length<4){$('jmsg').textContent='Enter the 6-character code.';$('jcode').focus();return}
+ const have=projects.find(p=>p.code===code);if(have){switchTo(have.id);closeShare();st('You’re already in “'+have.name+'”.');return}
+ $('jgo').disabled=true;$('jmsg').textContent='Looking for that project…';
+ try{const q=await Promise.race([dbx.collection('groups').where('code','==',code).limit(1).get(),sleep(10000,'__t')]);
+  if(q==='__t'){$('jmsg').textContent='Couldn’t reach the shared projects right now. Try again in a moment.';return}
+  if(q.empty){$('jmsg').textContent='No shared project has that code. Check it with the person who invited you.';return}
+  const d=q.docs[0],g=d.data()||{};const p={id:uid(),name:safeName(g.name)||'Shared project',cites:[],sid:d.id,code};
+  projects.unshift(p);switchTo(p.id);closeShare();st('Joined “'+p.name+'”. Changes anyone makes show up here right away.')}
+ catch(e){$('jmsg').textContent='Couldn’t join right now. Try again in a moment.'}
+ finally{$('jgo').disabled=false}}
+$('shareb').addEventListener('click',()=>openShare(false));
+$('joinp').addEventListener('click',()=>{if(renId)commitRename();openShare(true)});
+$('shstart').addEventListener('click',startSharing);
+$('jgo').addEventListener('click',joinProject);
+$('jcode').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();joinProject()}});
+$('shcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(inviteText(P()));flash($('shcopy'),'Copied')}catch(e){flash($('shcopy'),'Copy blocked')}});
+$('shcode2').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(P().code||'');flash($('shcode2'),'Copied')}catch(e){flash($('shcode2'),'Copy blocked')}});
+$('shx').addEventListener('click',closeShare);
+$('shm').addEventListener('mousedown',e=>{if(e.target===$('shm'))closeShare()});
+$('shm').addEventListener('keydown',e=>{if(e.key==='Escape')closeShare()});
+applyFont();onType();render();disarm();
 }
 </script>
 </body>
